@@ -9,6 +9,7 @@ comes from the agents' reasoning and not from the evidence underneath it.
 
 from __future__ import annotations
 
+import re
 from functools import lru_cache
 
 import yaml
@@ -24,6 +25,16 @@ CHECKLIST_PATH = settings.knowledge_dir / "ibsi_reporting_checklist.yaml"
 def _load_checklist() -> dict[str, list[dict]]:
     with CHECKLIST_PATH.open(encoding="utf-8") as fh:
         return yaml.safe_load(fh)
+
+
+def keyword_present(keyword: str, text: str) -> bool:
+    """Match at the start of a word, and the whole word for short ones.
+
+    Plain substring search reported "ge" (the vendor) in every text containing "image", and "te" and
+    "tr" in almost any sentence, so the acquisition items could never come out as missing.
+    """
+    tail = r"(?!\w)" if len(keyword) <= 4 else ""
+    return re.search(rf"(?<!\w){re.escape(keyword)}{tail}", text) is not None
 
 
 class IBSIChecklistInput(BaseModel):
@@ -65,7 +76,7 @@ class IBSIChecklistTool(BaseTool):
         for stage in wanted:
             lines.append(f"\n[{stage.upper()}]")
             for entry in checklist[stage]:
-                matched = [kw for kw in entry["keywords"] if kw in haystack]
+                matched = [kw for kw in entry["keywords"] if keyword_present(kw, haystack)]
                 total += 1
                 if matched:
                     hits += 1

@@ -8,8 +8,12 @@ build/
 dist/
 .pytest_cache/
 .ruff_cache/
-db/                 # crewAI memory store
+# crewAI memory store
+db/
 outputs/*
 !outputs/.gitkeep
 .DS_Store
 .ipynb_checkpoints/
+
+# Systematic reviews: they may hold copyrighted full texts
+reviews/

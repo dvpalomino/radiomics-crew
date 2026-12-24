@@ -1,0 +1,167 @@
+# IBSI feature codes with their PyRadiomics names, so that "original_glcm_JointEntropy" in one paper and
+# "GLCM entropy" in another are recognised as the same quantity.
+# Codes: IBSI reference manual, https://ibsi.readthedocs.io, as listed in MIRP 2.7.1.
+# A shared code means a shared definition. It does not mean that two papers used the same settings.
+- {code: GYBY, family: GLCM, name: joint maximum, pyradiomics: MaximumProbability}
+- {code: 60VM, family: GLCM, name: joint average, pyradiomics: JointAverage}
+- {code: UR99, family: GLCM, name: joint variance, pyradiomics: SumSquares, note: PyRadiomics SumSquares equals the joint variance only for symmetrical matrices}
+- {code: TU9B, family: GLCM, name: joint entropy, pyradiomics: JointEntropy}
+- {code: TF7R, family: GLCM, name: difference average, pyradiomics: DifferenceAverage}
+- {code: D3YU, family: GLCM, name: difference variance, pyradiomics: DifferenceVariance}
+- {code: NTRS, family: GLCM, name: difference entropy, pyradiomics: DifferenceEntropy}
+- {code: ZGXS, family: GLCM, name: sum average, pyradiomics: SumAverage}
+- {code: OEEB, family: GLCM, name: sum variance}
+- {code: P6QZ, family: GLCM, name: sum entropy, pyradiomics: SumEntropy}
+- {code: 8ZQL, family: GLCM, name: angular second moment, pyradiomics: JointEnergy}
+- {code: ACUI, family: GLCM, name: contrast, pyradiomics: Contrast}
+- {code: 8S9J, family: GLCM, name: dissimilarity}
+- {code: IB1Z, family: GLCM, name: inverse difference, pyradiomics: Id}
+- {code: NDRX, family: GLCM, name: normalised inverse difference, pyradiomics: Idn}
+- {code: WF0Z, family: GLCM, name: inverse difference moment, pyradiomics: Idm}
+- {code: 1QCO, family: GLCM, name: normalised inverse difference moment, pyradiomics: Idmn}
+- {code: E8JP, family: GLCM, name: inverse variance, pyradiomics: InverseVariance}
+- {code: NI2N, family: GLCM, name: correlation, pyradiomics: Correlation}
+- {code: QWB0, family: GLCM, name: autocorrelation, pyradiomics: Autocorrelation}
+- {code: DG8W, family: GLCM, name: cluster tendency, pyradiomics: ClusterTendency}
+- {code: 7NFM, family: GLCM, name: cluster shade, pyradiomics: ClusterShade}
+- {code: AE86, family: GLCM, name: cluster prominence, pyradiomics: ClusterProminence}
+- {code: R8DG, family: GLCM, name: first measure of information correlation, pyradiomics: Imc1}
+- {code: JN9H, family: GLCM, name: second measure of information correlation, pyradiomics: Imc2}
+- {code: 0GBI, family: GLDZM, name: small distance emphasis}
+- {code: MB4I, family: GLDZM, name: large distance emphasis}
+- {code: S1RA, family: GLDZM, name: low grey level zone emphasis}
+- {code: K26C, family: GLDZM, name: high grey level zone emphasis}
+- {code: RUVG, family: GLDZM, name: small distance low grey level emphasis}
+- {code: DKNJ, family: GLDZM, name: small distance high grey level emphasis}
+- {code: A7WM, family: GLDZM, name: large distance low grey level emphasis}
+- {code: KLTH, family: GLDZM, name: large distance high grey level emphasis}
+- {code: VFT7, family: GLDZM, name: grey level non-uniformity}
+- {code: 7HP3, family: GLDZM, name: normalised grey level non-uniformity}
+- {code: V294, family: GLDZM, name: zone distance non-uniformity}
+- {code: IATH, family: GLDZM, name: normalised zone distance non-uniformity}
+- {code: VIWW, family: GLDZM, name: zone percentage}
+- {code: QK93, family: GLDZM, name: grey level variance}
+- {code: 7WT1, family: GLDZM, name: zone distance variance}
+- {code: GBDU, family: GLDZM, name: zone distance entropy}
+- {code: X6K6, family: intensity histogram, name: mean}
+- {code: CH89, family: intensity histogram, name: variance}
+- {code: 88K1, family: intensity histogram, name: skewness}
+- {code: C3I7, family: intensity histogram, name: kurtosis}
+- {code: WIFQ, family: intensity histogram, name: median}
+- {code: 1PR8, family: intensity histogram, name: minimum}
+- {code: 3NCY, family: intensity histogram, name: maximum}
+- {code: AMMC, family: intensity histogram, name: mode}
+- {code: WR0O, family: intensity histogram, name: interquartile range}
+- {code: 5Z3W, family: intensity histogram, name: range}
+- {code: D2ZX, family: intensity histogram, name: mean absolute deviation}
+- {code: WRZB, family: intensity histogram, name: robust mean absolute deviation}
+- {code: 4RNL, family: intensity histogram, name: median absolute deviation}
+- {code: CWYJ, family: intensity histogram, name: coefficient of variation}
+- {code: SLWD, family: intensity histogram, name: quartile coefficient of dispersion}
+- {code: TLU2, family: intensity histogram, name: entropy, pyradiomics: Entropy, note: PyRadiomics files Entropy under firstorder}
+- {code: BJ5W, family: intensity histogram, name: uniformity, pyradiomics: Uniformity, note: PyRadiomics files Uniformity under firstorder}
+- {code: 12CE, family: intensity histogram, name: maximum histogram gradient}
+- {code: 8E6O, family: intensity histogram, name: maximum histogram gradient grey level}
+- {code: VQB3, family: intensity histogram, name: minimum histogram gradient}
+- {code: RHQZ, family: intensity histogram, name: minimum histogram gradient grey level}
+- {code: VJGA, family: local intensity, name: local peak}
+- {code: 0F91, family: local intensity, name: global peak}
+- {code: RNU0, family: shape, name: volume, pyradiomics: MeshVolume}
+- {code: YEKZ, family: shape, name: approximate volume, pyradiomics: VoxelVolume}
+- {code: C0JK, family: shape, name: surface area, pyradiomics: SurfaceArea}
+- {code: 2PR5, family: shape, name: surface to volume ratio, pyradiomics: SurfaceVolumeRatio}
+- {code: SKGS, family: shape, name: compactness 1, pyradiomics: Compactness1}
+- {code: BQWJ, family: shape, name: compactness 2, pyradiomics: Compactness2}
+- {code: KRCK, family: shape, name: spherical disproportion, pyradiomics: SphericalDisproportion}
+- {code: QCFX, family: shape, name: sphericity, pyradiomics: Sphericity}
+- {code: 25C7, family: shape, name: asphericity}
+- {code: KLMA, family: shape, name: centre of mass shift}
+- {code: 99N0, family: shape, name: integrated intensity}
+- {code: L0JK, family: shape, name: maximum 3d diameter, pyradiomics: Maximum3DDiameter}
+- {code: R3ER, family: shape, name: convex hull volume density}
+- {code: 7T7F, family: shape, name: convex hull area density}
+- {code: PBX1, family: shape, name: axis-aligned bounding box volume density}
+- {code: R59B, family: shape, name: axis-aligned bounding box area density}
+- {code: ZH1A, family: shape, name: oriented minimum bounding box volume density}
+- {code: IQYR, family: shape, name: oriented minimum bounding box area density}
+- {code: TDIC, family: shape, name: major axis length, pyradiomics: MajorAxisLength}
+- {code: P9VJ, family: shape, name: minor axis length, pyradiomics: MinorAxisLength}
+- {code: 7J51, family: shape, name: shortest axis length, pyradiomics: LeastAxisLength}
+- {code: Q3CK, family: shape, name: elongation, pyradiomics: Elongation}
+- {code: N17B, family: shape, name: flatness, pyradiomics: Flatness}
+- {code: 6BDE, family: shape, name: approximate enclosing ellipsoid volume density}
+- {code: RDD2, family: shape, name: approximate enclosing ellipsoid area density}
+- {code: SWZ1, family: shape, name: minimum volume enclosing ellipsoid volume density}
+- {code: BRI8, family: shape, name: minimum volume enclosing ellipsoid area density}
+- {code: N365, family: shape, name: moran's i index}
+- {code: NPT7, family: shape, name: geary's c measure}
+- {code: SODN, family: NGLDM, name: low dependence emphasis, pyradiomics: SmallDependenceEmphasis}
+- {code: IMOQ, family: NGLDM, name: high dependence emphasis, pyradiomics: LargeDependenceEmphasis}
+- {code: TL9H, family: NGLDM, name: low grey level count emphasis, pyradiomics: LowGrayLevelEmphasis}
+- {code: OAE7, family: NGLDM, name: high grey level count emphasis, pyradiomics: HighGrayLevelEmphasis}
+- {code: EQ3F, family: NGLDM, name: low dependence low grey level emphasis, pyradiomics: SmallDependenceLowGrayLevelEmphasis}
+- {code: JA6D, family: NGLDM, name: low dependence high grey level emphasis, pyradiomics: SmallDependenceHighGrayLevelEmphasis}
+- {code: NBZI, family: NGLDM, name: high dependence low grey level emphasis, pyradiomics: LargeDependenceLowGrayLevelEmphasis}
+- {code: 9QMG, family: NGLDM, name: high dependence high grey level emphasis, pyradiomics: LargeDependenceHighGrayLevelEmphasis}
+- {code: FP8K, family: NGLDM, name: grey level non-uniformity, pyradiomics: GrayLevelNonUniformity}
+- {code: 5SPA, family: NGLDM, name: normalised grey level non-uniformity}
+- {code: Z87G, family: NGLDM, name: dependence count non-uniformity, pyradiomics: DependenceNonUniformity}
+- {code: OKJI, family: NGLDM, name: normalised dependence count non-uniformity, pyradiomics: DependenceNonUniformityNormalized}
+- {code: 6XV8, family: NGLDM, name: dependence count percentage}
+- {code: 1PFV, family: NGLDM, name: grey level variance, pyradiomics: GrayLevelVariance}
+- {code: DNX2, family: NGLDM, name: dependence count variance, pyradiomics: DependenceVariance}
+- {code: FCBV, family: NGLDM, name: dependence count entropy, pyradiomics: DependenceEntropy}
+- {code: CAS9, family: NGLDM, name: dependence count energy}
+- {code: QCDE, family: NGTDM, name: coarseness, pyradiomics: Coarseness}
+- {code: 65HE, family: NGTDM, name: contrast, pyradiomics: Contrast}
+- {code: NQ30, family: NGTDM, name: busyness, pyradiomics: Busyness}
+- {code: HDEZ, family: NGTDM, name: complexity, pyradiomics: Complexity}
+- {code: 1X9X, family: NGTDM, name: strength, pyradiomics: Strength}
+- {code: 22OV, family: GLRLM, name: short runs emphasis, pyradiomics: ShortRunEmphasis}
+- {code: W4KF, family: GLRLM, name: long runs emphasis, pyradiomics: LongRunEmphasis}
+- {code: V3SW, family: GLRLM, name: low grey level run emphasis, pyradiomics: LowGrayLevelRunEmphasis}
+- {code: G3QZ, family: GLRLM, name: high grey level run emphasis, pyradiomics: HighGrayLevelRunEmphasis}
+- {code: HTZT, family: GLRLM, name: short run low grey level emphasis, pyradiomics: ShortRunLowGrayLevelEmphasis}
+- {code: GD3A, family: GLRLM, name: short run high grey level emphasis, pyradiomics: ShortRunHighGrayLevelEmphasis}
+- {code: IVPO, family: GLRLM, name: long run low grey level emphasis, pyradiomics: LongRunLowGrayLevelEmphasis}
+- {code: 3KUM, family: GLRLM, name: long run high grey level emphasis, pyradiomics: LongRunHighGrayLevelEmphasis}
+- {code: R5YN, family: GLRLM, name: grey level non-uniformity, pyradiomics: GrayLevelNonUniformity}
+- {code: OVBL, family: GLRLM, name: normalised grey level non-uniformity, pyradiomics: GrayLevelNonUniformityNormalized}
+- {code: W92Y, family: GLRLM, name: run length non-uniformity, pyradiomics: RunLengthNonUniformity}
+- {code: IC23, family: GLRLM, name: normalised run length non-uniformity, pyradiomics: RunLengthNonUniformityNormalized}
+- {code: 9ZK5, family: GLRLM, name: run percentage, pyradiomics: RunPercentage}
+- {code: 8CE5, family: GLRLM, name: grey level variance, pyradiomics: GrayLevelVariance}
+- {code: SXLW, family: GLRLM, name: run length variance, pyradiomics: RunVariance}
+- {code: HJ9O, family: GLRLM, name: run entropy, pyradiomics: RunEntropy}
+- {code: Q4LE, family: first-order, name: mean, pyradiomics: Mean}
+- {code: ECT3, family: first-order, name: variance, pyradiomics: Variance}
+- {code: KE2A, family: first-order, name: skewness, pyradiomics: Skewness}
+- {code: IPH6, family: first-order, name: kurtosis, pyradiomics: Kurtosis, note: IBSI defines excess kurtosis; PyRadiomics does not subtract 3}
+- {code: Y12H, family: first-order, name: median, pyradiomics: Median}
+- {code: 1GSF, family: first-order, name: minimum, pyradiomics: Minimum}
+- {code: 84IY, family: first-order, name: maximum, pyradiomics: Maximum}
+- {code: SALO, family: first-order, name: interquartile range, pyradiomics: InterquartileRange}
+- {code: 2OJQ, family: first-order, name: range, pyradiomics: Range}
+- {code: 4FUA, family: first-order, name: mean absolute deviation, pyradiomics: MeanAbsoluteDeviation}
+- {code: '1128', family: first-order, name: robust mean absolute deviation, pyradiomics: RobustMeanAbsoluteDeviation}
+- {code: N72L, family: first-order, name: median absolute deviation}
+- {code: 7TET, family: first-order, name: coefficient of variation}
+- {code: 9S40, family: first-order, name: quartile coefficient of dispersion}
+- {code: N8CA, family: first-order, name: energy, pyradiomics: Energy}
+- {code: 5ZWQ, family: first-order, name: root mean square, pyradiomics: RootMeanSquared}
+- {code: 5QRC, family: GLSZM, name: small zone emphasis, pyradiomics: SmallAreaEmphasis}
+- {code: 48P8, family: GLSZM, name: large zone emphasis, pyradiomics: LargeAreaEmphasis}
+- {code: XMSY, family: GLSZM, name: low grey level zone emphasis, pyradiomics: LowGrayLevelZoneEmphasis}
+- {code: 5GN9, family: GLSZM, name: high grey level zone emphasis, pyradiomics: HighGrayLevelZoneEmphasis}
+- {code: 5RAI, family: GLSZM, name: small zone low grey level emphasis, pyradiomics: SmallAreaLowGrayLevelEmphasis}
+- {code: HW1V, family: GLSZM, name: small zone high grey level emphasis, pyradiomics: SmallAreaHighGrayLevelEmphasis}
+- {code: YH51, family: GLSZM, name: large zone low grey level emphasis, pyradiomics: LargeAreaLowGrayLevelEmphasis}
+- {code: J17V, family: GLSZM, name: large zone high grey level emphasis, pyradiomics: LargeAreaHighGrayLevelEmphasis}
+- {code: JNSA, family: GLSZM, name: grey level non-uniformity, pyradiomics: GrayLevelNonUniformity}
+- {code: Y1RO, family: GLSZM, name: normalised grey level non-uniformity, pyradiomics: GrayLevelNonUniformityNormalized}
+- {code: 4JP3, family: GLSZM, name: zone size non-uniformity, pyradiomics: SizeZoneNonUniformity}
+- {code: VB3A, family: GLSZM, name: normalised zone size non-uniformity, pyradiomics: SizeZoneNonUniformityNormalized}
+- {code: P30P, family: GLSZM, name: zone percentage, pyradiomics: ZonePercentage}
+- {code: BYLV, family: GLSZM, name: grey level variance, pyradiomics: GrayLevelVariance}
+- {code: 3NSA, family: GLSZM, name: zone size variance, pyradiomics: ZoneVariance}
+- {code: GU8N, family: GLSZM, name: zone size entropy, pyradiomics: ZoneEntropy}

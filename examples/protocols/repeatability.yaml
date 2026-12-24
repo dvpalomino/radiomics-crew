@@ -1,0 +1,48 @@
+# Reliability review: how much do features change when nothing changes?
+title: Test-retest repeatability of radiomic features
+question: How repeatable are hand-crafted radiomic features in test-retest imaging, and which feature families are most repeatable?
+review_type: reliability
+framework:
+  population: Patients or physical phantoms imaged at least twice under the same conditions
+  index: Hand-crafted radiomic features
+  comparator: The same features on the repeated image
+  outcome: Agreement between repeated measurements
+  study_design: Test-retest or repeat-scan studies
+include:
+  - {id: I1, text: "Primary study with repeated CT, MRI or PET acquisitions of the same subjects or phantoms"}
+  - {id: I2, text: Extracts hand-crafted radiomic or texture features from both acquisitions}
+  - {id: I3, text: "Reports a coefficient of agreement (ICC or CCC) or the share of features above a threshold of agreement"}
+exclude:
+  - {id: E1, text: "Review, editorial, protocol or conference abstract without full data"}
+  - {id: E2, text: "Only varies segmentation, software or processing settings, with no repeated acquisition"}
+search:
+  concepts:
+    - name: radiomics
+      terms: ["radiomic*", "texture analysis", "texture feature*", "quantitative imaging feature*", "image biomarker*"]
+    - name: repeatability
+      terms: ["repeatab*", "test-retest", "test retest", "repeat scan*", "coffee break", "scan-rescan"]
+  year_from: 2010
+outcomes:
+  - id: icc_test_retest
+    name: Test-retest ICC
+    definition: >-
+      ICC between repeated acquisitions, per feature or as the mean for a feature family, on original images.
+      Take the main analysis setting of the paper when several are reported.
+    measure: icc
+    primary: true
+    higher_is: better
+    decision_threshold: 0.75
+  - id: share_repeatable
+    name: Share of features with good repeatability
+    definition: Number of features at or above the threshold the authors use for good agreement, over all features tested.
+    measure: proportion
+    unit_of_analysis: features
+extraction_fields:
+  - {name: retest_interval, type: text, description: Time between the two acquisitions}
+  - {name: agreement_threshold, type: number, description: Threshold used to call a feature repeatable}
+synthesis:
+  moderators:
+    - {field: feature_family, type: category, rationale: Families differ in how much they depend on single voxels}
+    - {field: modality, type: category, rationale: Noise and calibration differ between modalities}
+    - {field: design, type: category, rationale: Phantoms remove biological variation}
+    - {field: discretisation_method, type: category, rationale: Discretisation changes sensitivity to noise}

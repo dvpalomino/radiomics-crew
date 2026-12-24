@@ -1,5 +1,7 @@
 # Architecture
 
+The systematic review pipeline (`meta`) is described in [meta.md](meta.md). This page covers the two crews.
+
 ## review — sequential
 
 ```

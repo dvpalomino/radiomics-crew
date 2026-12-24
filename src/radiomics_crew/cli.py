@@ -3,6 +3,8 @@
 python -m radiomics_crew review --question "..." --min-year 2019
 python -m radiomics_crew panel  --preset fbn_vs_fbs_ct
 python -m radiomics_crew panel  --question "..." --option A --option B --context "..."
+python -m radiomics_crew panel  --question "..." --option A --option B --evidence reviews/my-review
+python -m radiomics_crew meta   --help
 """
 
 from __future__ import annotations
@@ -14,7 +16,7 @@ import sys
 import json_repair
 import yaml
 
-from .crews import build_panel_crew, build_review_crew
+from .meta.cli import add_parser as add_meta_parser
 from .parsing import parse_as
 from .render import record_to_markdown, review_to_markdown
 from .schemas import (
@@ -46,6 +48,8 @@ def _write(stem: str, payload, markdown: str) -> None:
 
 
 def run_review(args: argparse.Namespace) -> None:
+    from .crews import build_review_crew  # crewAI is slow to import and most `meta` commands do not need it
+
     crew = build_review_crew(question=args.question, scope=args.scope, min_year=args.min_year)
     result = crew.kickoff()
 
@@ -72,6 +76,18 @@ def run_panel(args: argparse.Namespace) -> None:
             sys.exit("Without --preset you must pass --question and at least two --option values.")
         question, context, options = args.question, args.context, args.option
         tumour_site, modality = args.tumour_site, args.modality
+
+    if args.evidence:
+        from .meta.report import evidence_brief
+        from .meta.workspace import Workspace, WorkspaceError
+
+        try:
+            brief = evidence_brief(Workspace(args.evidence))
+        except WorkspaceError as exc:
+            sys.exit(f"Error: {exc}")
+        context += "\n\nEvidence already reviewed. Start from it and cite it by PMID or DOI:\n" + brief
+
+    from .crews import build_panel_crew
 
     crew = build_panel_crew(
         question=question, context=context, options=options, tumour_site=tumour_site, modality=modality
@@ -117,7 +133,10 @@ def main(argv: list[str] | None = None) -> None:
     panel.add_argument("--option", action="append", help="Repeatable; one per option on the table")
     panel.add_argument("--tumour-site", default="oncological")
     panel.add_argument("--modality", default="CT")
+    panel.add_argument("--evidence", help="Folder of a finished systematic review to argue from")
     panel.set_defaults(func=run_panel)
+
+    add_meta_parser(sub)
 
     args = parser.parse_args(argv)
     args.func(args)

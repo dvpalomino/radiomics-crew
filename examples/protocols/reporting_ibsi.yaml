@@ -1,0 +1,37 @@
+# Meta-research: how often is something reported?
+title: Reporting of image processing and IBSI compliance in radiomics
+question: What share of radiomics studies report grey-level discretisation, and what share state compliance with IBSI?
+review_type: prevalence
+framework:
+  population: Samples of published radiomics studies
+  index: Reporting of extraction settings
+  outcome: Share of studies that report them
+include:
+  - {id: I1, text: Audits the reporting or quality of a defined sample of radiomics studies}
+  - {id: I2, text: "Gives counts for reporting of discretisation, of IBSI compliance, or both"}
+exclude:
+  - {id: E1, text: Narrative review without counts}
+search:
+  concepts:
+    - name: radiomics
+      terms: ["radiomic*", "texture analysis"]
+    - name: audit
+      terms: ["reporting quality", "quality assessment", "radiomics quality score", "IBSI", "image biomarker standardi*", "CLEAR checklist", "METRICS", "adherence"]
+  year_from: 2018
+outcomes:
+  - id: discretisation_reported
+    name: Studies that report discretisation
+    definition: Studies that state the discretisation method or value, over all studies audited
+    measure: proportion
+    primary: true
+    unit_of_analysis: studies
+  - id: ibsi_stated
+    name: Studies that state IBSI compliance
+    definition: Studies that claim compliance with IBSI, over all studies audited
+    measure: proportion
+    unit_of_analysis: studies
+pipeline_fields: false
+quality_score: false
+extraction_fields:
+  - {name: sample_period, type: text, description: Publication years of the audited studies}
+  - {name: modality, type: text, description: Modality or clinical area of the audited studies}

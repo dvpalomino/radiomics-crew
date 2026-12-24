@@ -1,0 +1,23 @@
+# Study characteristics extracted from every radiomics paper, on top of the protocol's own fields.
+# They double as candidate moderators, because these choices are where feature values are decided.
+- {name: country, type: text, description: Country or countries where the images were acquired}
+- {name: design, type: category, values: [retrospective, prospective, phantom, simulation, mixed, unclear], description: Study design}
+- {name: n_participants, type: number, description: Number of participants analysed}
+- {name: n_centres, type: number, description: Number of centres contributing images}
+- {name: public_datasets, type: text, description: "Names of public datasets used (TCIA collection, BraTS, RIDER, MSD...), separated by semicolons; needed to detect overlapping cohorts"}
+- {name: modality, type: category, values: [CT, MRI, PET, PET/CT, US, X-ray, mammography, multimodal, other, unclear], description: Imaging modality}
+- {name: anatomical_site, type: text, description: Organ or lesion analysed}
+- {name: segmentation, type: category, values: [manual, semi-automatic, automatic, mixed, not applicable, unclear], description: How the region of interest was drawn}
+- {name: roi_dimension, type: category, values: [2D, 2.5D, 3D, mixed, unclear], description: Dimensionality of feature extraction}
+- {name: roi_volume, type: text, description: "Size of the regions of interest as reported (median, range, voxels), with units"}
+- {name: resampling, type: text, description: Voxel spacing after resampling and interpolator}
+- {name: normalisation, type: text, description: Intensity normalisation or re-segmentation range}
+- {name: discretisation_method, type: category, values: [fixed bin size, fixed bin number, both, other, not reported], description: Grey-level discretisation}
+- {name: discretisation_value, type: text, description: Bin width or number of bins}
+- {name: filters, type: text, description: "Image filters applied (LoG with sigma, wavelet...)"}
+- {name: software, type: text, description: Feature extraction software}
+- {name: software_version, type: text, description: Version of that software}
+- {name: ibsi_statement, type: category, values: [compliance claimed with evidence, compliance claimed, IBSI mentioned only, not mentioned], description: "What the paper says about IBSI. Using PyRadiomics is not a claim of compliance"}
+- {name: n_features, type: number, description: Number of features extracted}
+- {name: harmonisation, type: text, description: "ComBat or other batch correction, or 'none reported'"}
+- {name: funding_conflicts, type: text, description: Funding and declared conflicts of interest}
