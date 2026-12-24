@@ -201,8 +201,18 @@ def get_fulltexts(ws: Workspace, retry: bool = False) -> dict:
     with ThreadPoolExecutor(settings.workers) as pool:
         for row in pool.map(lambda r: retrieve(ws, r), todo):
             ws.append("fulltext/status.jsonl", row)
+    return {"sought": len(passed_abstract(ws)), "missing": write_missing(ws)}
+
+
+def write_missing(ws: Workspace) -> int:
+    """List the full texts still to be found. A text that was already assessed is not missing."""
+    assessed = decisions(ws, "fulltext")
     status = ws.latest("fulltext/status.jsonl", "record_id")
-    missing = [r for r in passed_abstract(ws) if status.get(r.record_id, {}).get("status") != "retrieved"]
+    missing = [
+        r
+        for r in passed_abstract(ws)
+        if status.get(r.record_id, {}).get("status") != "retrieved" and r.record_id not in assessed
+    ]
     ws.write_csv(
         "fulltext/missing.csv",
         [
@@ -218,7 +228,7 @@ def get_fulltexts(ws: Workspace, retry: bool = False) -> dict:
         ],
         ["record_id", "file_to_add", "title", "doi", "pmid", "why"],
     )
-    return {"sought": len(passed_abstract(ws)), "missing": len(missing)}
+    return len(missing)
 
 
 def screen_fulltexts(ws: Workspace, runner: Runner) -> dict:
@@ -254,13 +264,13 @@ def included(ws: Workspace) -> list[Record]:
 
 
 def screening_agreement(ws: Workspace) -> dict:
-    """Agreement between the two agents, before adjudication."""
+    """Agreement between the two agents, before adjudication. Records with one reader do not count."""
     out = {}
     for stage in ("abstract", "fulltext"):
         rows = [
             r
             for (_, s), r in ws.latest("screening.jsonl", "record_id", "stage").items()
-            if s == stage and r.get("by") in {"agreement", "adjudicator"}
+            if s == stage and r.get("by") in {"agreement", "adjudicator"} and r.get("vote_b")
         ]
         keep = [[r[k]["decision"] != "exclude" for r in rows] for k in ("vote_a", "vote_b")]
         out[stage] = cohen_kappa(*keep)

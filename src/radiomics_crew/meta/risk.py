@@ -193,6 +193,10 @@ def judgements(ws: Workspace, studies: list[dict]) -> dict[str, dict]:
 
 def risk_agreement(ws: Workspace) -> dict:
     rows = ws.latest("risk_of_bias.jsonl", "record_id").values()
-    a = [x["a"] in {"Y", "PY", "NA"} for r in rows for x in r["answers"]]
-    b = [x["b"] in {"Y", "PY", "NA"} for r in rows for x in r["answers"]]
+    pairs = [
+        (x["a"], x["b"]) for r in rows for x in r["answers"] if x["a"] and x["b"]
+    ]  # single readings left out
+    a, b = (
+        [v in {"Y", "PY", "NA"} for v in side] for side in (zip(*pairs, strict=True) if pairs else ([], []))
+    )
     return cohen_kappa(a, b)

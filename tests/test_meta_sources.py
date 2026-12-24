@@ -90,6 +90,31 @@ def test_semantic_scholar_and_europepmc_parsers():
     assert r.preprint and r.abstract == "Aim Test" and r.year == 2024
 
 
+@pytest.mark.parametrize(
+    "ids, journal, preprint",
+    [
+        ({"ArXiv": "2601.00001", "DOI": "10.48550/arXiv.2601.00001"}, {"name": "ArXiv", "volume": "abs/2601.00001"}, True),
+        ({"ArXiv": "2601.00001"}, {"name": "ArXiv", "volume": "abs/2601.00001"}, True),
+        ({"ArXiv": "2601.00001", "DOI": "10.1007/978-3-032-00000-0_9"}, {"name": "AIiH"}, False),
+        ({"DOI": "10.1101/2025.06.17.25329213"}, {"name": "medRxiv"}, True),
+        ({"DOI": "10.1101/gr.123456.120"}, {"name": "Genome Research"}, False),
+    ],
+)  # fmt: skip
+def test_preprints_are_told_by_doi_and_venue(ids, journal, preprint):
+    (r,) = db.parse_semanticscholar([{"title": "T", "externalIds": ids, "journal": journal}])
+    assert r.preprint is preprint
+
+
+def test_arxiv_copy_of_a_published_paper_is_not_a_preprint():
+    xml = (
+        '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:x="http://arxiv.org/schemas/atom"><entry>'
+        "<id>http://arxiv.org/abs/2601.00001v1</id><title>T</title><published>2026-01-02T00:00:00Z</published>"
+        "<x:doi>10.1007/abc</x:doi></entry></feed>"
+    )
+    (r,) = db.parse_arxiv(xml)[0]
+    assert not r.preprint and r.arxiv == "2601.00001"
+
+
 def test_arxiv_parser_and_error():
     xml = (
         '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:o="http://a9.com/-/spec/opensearch/1.1/">'

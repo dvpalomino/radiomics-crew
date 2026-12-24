@@ -54,6 +54,28 @@ def clean_doi(value: str) -> str:
     return value.rstrip(".") if value.startswith("10.") else ""
 
 
+# arXiv, bioRxiv/medRxiv (both prefixes), Research Square, Preprints.org, SSRN, ChemRxiv, OSF
+_PREPRINT_DOI = re.compile(
+    r"10\.(48550/|1101/(\d{4}\.\d{2}\.\d{2}|\d{6})|64898/|21203/|20944/|2139/ssrn|26434/chemrxiv|31219/osf)"
+)
+_PREPRINT_VENUE = re.compile(
+    r"\b(arxiv|biorxiv|medrxiv|research square|ssrn|preprints\.org|chemrxiv|corr)\b", re.I
+)
+
+
+def is_preprint(doi: str, venue: str, arxiv: str) -> bool:
+    """Judge by where a paper appeared: its DOI first, then its venue.
+
+    Volume fields cannot decide this, because some providers fill them with "abs/..." for arXiv papers.
+    """
+    doi = clean_doi(doi)
+    if doi:
+        return bool(_PREPRINT_DOI.match(doi))
+    if _PREPRINT_VENUE.search(venue or ""):
+        return True
+    return bool(arxiv) and not venue
+
+
 def clean_arxiv(value: str) -> str:
     m = re.search(r"(\d{4}\.\d{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/\d{7})", value or "", re.I)
     return m.group(1).lower() if m else ""

@@ -237,6 +237,35 @@ def test_systematic_failure_stops_the_run(review, script, monkeypatch):
         run_extraction(review, script)
 
 
+def test_report_describes_the_readings_that_took_place(review, script):
+    advance(review, script)
+    report = review.path("results/report.md").read_text()
+    assert "Two language-model reviewers" in report and "There was one reader" not in report
+
+    for name in ("screening.jsonl", "extraction.jsonl", "risk_of_bias.jsonl"):
+        rows = review.rows(name)
+        for r in rows:
+            if name == "screening.jsonl":
+                r |= {"vote_b": None, "by": "single reader"}
+            elif name == "extraction.jsonl":
+                r["agreement"] = None
+            else:
+                r["answers"] = [{**x, "b": None} for x in r["answers"]]
+        review.rewrite(name, rows)
+    write_report(review)
+    report = review.path("results/report.md").read_text()
+    assert "Two language-model reviewers" not in report and "There was one reader" in report
+    assert "risk of bias answers, not available" in report
+
+
+def test_missing_list_follows_the_texts_that_arrive(review, script):
+    advance(review, script)
+    first = included(review)[0].record_id
+    review.append("fulltext/status.jsonl", {"record_id": first, "status": "not retrieved", "detail": "x"})
+    write_report(review)
+    assert first not in review.path("fulltext/missing.csv").read_text()  # it was read and assessed
+
+
 def test_linked_reports_count_as_one_study(review, script):
     advance(review, script, "extract")
     a, b = (r.record_id for r in included(review)[:2])

@@ -12,7 +12,7 @@ from collections.abc import Callable
 from ...settings import settings
 from ..http import SourceError, get
 from ..protocol import Search
-from ..records import Record
+from ..records import Record, is_preprint
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
@@ -281,19 +281,24 @@ def parse_semanticscholar(items: list[dict]) -> list[Record]:
         ids, journal = x.get("externalIds") or {}, x.get("journal") or {}
         pmc = str(ids.get("PubMedCentral") or "")
         pdf = (x.get("openAccessPdf") or {}).get("url")
+        venue, doi, arxiv = (
+            journal.get("name") or x.get("venue") or "",
+            ids.get("DOI") or "",
+            ids.get("ArXiv") or "",
+        )
         out.append(
             Record(
                 title=x.get("title") or "",
                 abstract=x.get("abstract") or "",
                 authors=[a.get("name") or "" for a in x.get("authors") or []],
                 year=x.get("year"),
-                venue=journal.get("name") or x.get("venue") or "",
-                doi=ids.get("DOI") or "",
+                venue=venue,
+                doi=doi,
                 pmid=str(ids.get("PubMed") or ""),
                 pmcid=f"PMC{pmc}" if pmc and not pmc.startswith("PMC") else pmc,
-                arxiv=ids.get("ArXiv") or "",
+                arxiv=arxiv,
                 pub_types=x.get("publicationTypes") or [],
-                preprint=bool(ids.get("ArXiv")) and not (ids.get("PubMed") or journal.get("volume")),
+                preprint=is_preprint(doi, venue, arxiv),
                 pdf_urls=[pdf] if pdf else [],
                 sources=["semanticscholar"],
             )
@@ -333,17 +338,19 @@ def parse_arxiv(xml: str) -> tuple[list[Record], int]:
         url = e.findtext("a:id", "", _A)
         if "/api/errors" in url:
             raise SourceError(f"arXiv rejected the query: {e.findtext('a:summary', '', _A)}")
+        doi = e.findtext("x:doi", "", _A)
+        published = bool(doi) and not is_preprint(doi, "", url)  # arXiv gives the DOI of the published paper
         out.append(
             Record(
                 title=e.findtext("a:title", "", _A),
                 abstract=e.findtext("a:summary", "", _A),
                 authors=[n.text or "" for n in e.findall("a:author/a:name", _A)],
                 year=int(e.findtext("a:published", "0000", _A)[:4]) or None,
-                venue="arXiv",
-                doi=e.findtext("x:doi", "", _A),
+                venue=(e.findtext("x:journal_ref", "", _A)) if published else "arXiv",
+                doi=doi,
                 arxiv=url,
-                pub_types=["preprint"],
-                preprint=True,
+                pub_types=[] if published else ["preprint"],
+                preprint=not published,
                 pdf_urls=[url.replace("/abs/", "/pdf/").replace("http://", "https://")],
                 sources=["arxiv"],
             )

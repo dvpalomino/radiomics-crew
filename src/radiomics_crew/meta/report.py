@@ -11,7 +11,7 @@ from .conclusions import SECTIONS
 from .extraction import USABLE, studies
 from .protocol import Protocol, now
 from .risk import load_instrument, risk_agreement
-from .screening import decisions, screening_agreement, validate_against_human
+from .screening import decisions, screening_agreement, validate_against_human, write_missing
 from .search import latest_log, load_records, recall_check
 from .stats.effects import MEASURES
 from .workspace import Workspace, WorkspaceError
@@ -309,10 +309,50 @@ def _checks(
     return blocking, advice
 
 
+def _readers(ws: Workspace) -> str:
+    """Who read what, from the stored decisions and not from the intended design."""
+    screening = [
+        r
+        for r in ws.latest("screening.jsonl", "record_id", "stage").values()
+        if r.get("by") != "rule" and r.get("vote_a")
+    ]
+    stages = {
+        "titles and abstracts": [bool(r.get("vote_b")) for r in screening if r["stage"] == "abstract"],
+        "full texts": [bool(r.get("vote_b")) for r in screening if r["stage"] == "fulltext"],
+        "extractions": [
+            bool(r.get("agreement")) for r in ws.latest("extraction.jsonl", "record_id").values()
+        ],
+        "risk of bias assessments": [
+            any(x.get("b") for x in r["answers"])
+            for r in ws.latest("risk_of_bias.jsonl", "record_id").values()
+        ],
+    }
+    single = {name: (v.count(False), len(v)) for name, v in stages.items() if False in v}
+    out = ""
+    if any(True in v for v in stages.values()):
+        second = settings.second_model or settings.model
+        out += (
+            f"Two language-model reviewers with different instructions (`{settings.model}` and `{second}`) worked "
+            f"independently, and a third (`{settings.manager_model}`) settled disagreements against the source text. "
+        )
+        if second == settings.model:
+            out += (
+                "Both reviewers used the same model, so their errors are not independent and their agreement "
+                "overstates reliability. "
+            )
+    if single:
+        who = sorted({r["by"] for r in screening if not r.get("vote_b") and r.get("by")})
+        out += (
+            "**There was one reader, with no second reading, for "
+            + "; ".join(f"{n} of {total} {name}" for name, (n, total) in single.items())
+            + ".** "
+            + (f"Recorded as: {', '.join(who)}. " if who else "")
+        )
+    return out
+
+
 def _methods(ws: Workspace, p: Protocol, tool: dict) -> str:
     lock, plan = ws.lock_info(), p.synthesis
-    second = settings.second_model or settings.model
-    same = second == settings.model
     lines = [
         f"The protocol was fixed on {lock['locked_at'][:10]} (SHA-256 `{lock['sha256'][:16]}`), with "
         f"{len(lock['amendments'])} amendments. Registration: {p.registration or 'none'}.\n"
@@ -340,15 +380,7 @@ def _methods(ws: Workspace, p: Protocol, tool: dict) -> str:
             ],
         ),
         "### Selection, extraction and risk of bias\n",
-        f"Two language-model reviewers with different instructions (`{settings.model}` and `{second}`) worked "
-        "independently on every record, full text, extraction and risk of bias assessment, and a third "
-        f"(`{settings.manager_model}`) settled disagreements against the source text. "
-        + (
-            "Both reviewers used the same model, so their errors are not independent and their agreement overstates "
-            "reliability. "
-            if same
-            else ""
-        )
+        _readers(ws)
         + "An extracted number was used only if the quoted passage was found in the paper and contained the number, "
         "or if a person confirmed it. Decisions by people replace those of the agents.\n",
         f"Risk of bias: {tool['name']}. {tool['source']} A domain is at high risk when a critical question is "
@@ -417,6 +449,7 @@ def write_report(ws: Workspace) -> dict:
         raise WorkspaceError(f"Run the synthesis first: meta synthesize {ws.root}")
     conclusions = ws.read_json("results/conclusions.json")
     items, counts = studies(ws), flow_counts(ws, results)
+    write_missing(ws)  # texts may have arrived since the last download
     tool, rob = load_instrument(p.rob_instrument), results["risk_of_bias"]
     folder = ws.path("results/figures")
     labels: dict[str, str] = {}
@@ -499,10 +532,16 @@ def write_report(ws: Workspace) -> dict:
     out.append(
         _table(
             ["Study", "Reference", *(f.replace("_", " ") for f in fields)],
-            [[s["study_id"], s["label"], *(s["characteristics"].get(f, "") for f in fields)] for s in items],
+            [
+                [s["study_id"], s["label"], *(s["characteristics"].get(f) or "\u2013" for f in fields)]
+                for s in items
+            ],
         )
     )
-    out.append("All extracted fields are in `studies.csv`.\n")
+    out.append(
+        "A dash means that no value was extracted. It does not show that the paper omits it. "
+        "All extracted fields are in `studies.csv`.\n"
+    )
     ws.write_csv(
         "results/studies.csv",
         [
