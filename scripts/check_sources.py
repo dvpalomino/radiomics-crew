@@ -51,7 +51,9 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as folder:
         ws = Workspace(Path(folder)).create()
         # Zwanenburg et al., Sci Rep 2019, open access
-        paper = Record(record_id="R00001", title="Assessing robustness of radiomic features", pmcid="PMC6345842")
+        paper = Record(
+            record_id="R00001", title="Assessing robustness of radiomic features", pmcid="PMC6345842"
+        )
         row = retrieve(ws, paper)
         text, _ = read_text(ws, "R00001")
         ok = row["status"] == "retrieved" and "perturbation" in text

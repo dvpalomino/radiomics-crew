@@ -58,14 +58,25 @@ def semanticscholar(s: Search) -> str:
     return " + ".join(groups)
 
 
+# arXiv indexes stemmed words ("repeatability" is stored as "repeat"), so "repeatab*" finds nothing there.
+# The usual endings turn a truncated term back into words that it can stem.
+_ENDINGS = ("", "e", "le", "ility", "ion", "ation")
+
+
+def _arxiv_term(term: str) -> list[str]:
+    term = term.replace("-", " ")
+    if " " in term:
+        value = f'"{term.replace("*", "")}"'
+        return [f"ti:{value}", f"abs:{value}"]
+    if term.endswith("*"):
+        return [f"all:{term}"] + [f"all:{term[:-1]}{ending}" for ending in _ENDINGS]
+    return [f"ti:{term}", f"abs:{term}"]
+
+
 def arxiv(s: Search) -> str:
     groups = []
     for c in s.concepts:
-        parts = []
-        for t in c.terms:
-            t = t.replace("-", " ")
-            value = f'"{t.replace("*", "")}"' if " " in t else t
-            parts += [f"ti:{value}", f"abs:{value}"]
+        parts = [part for t in c.terms for part in _arxiv_term(t)]
         groups.append("(" + " OR ".join(parts) + ")")
     query = " AND ".join(groups)
     if s.year_from or s.year_to:

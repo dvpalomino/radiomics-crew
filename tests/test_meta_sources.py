@@ -37,6 +37,7 @@ def test_each_database_gets_its_own_syntax():
     assert "*" not in build("openalex", SEARCH)
     assert '(radiomic* | "texture analysis") + ' in build("semanticscholar", SEARCH)
     assert "submittedDate:[201501010000" in build("arxiv", SEARCH)
+    assert "all:radiomic OR " in build("arxiv", SEARCH)  # its index is stemmed: a bare wildcard is not enough
     for q in (build(d, SEARCH) for d in db.CLIENTS):
         assert q.count("(") == q.count(")") and q.count('"') % 2 == 0
 
