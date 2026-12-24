@@ -12,6 +12,8 @@ from functools import lru_cache
 
 import requests
 
+from ..meta.http import redact
+
 _LAST_CALL: dict[str, float] = {}
 _MIN_INTERVAL = 0.35  # seconds between calls to the same host (NCBI: 3 req/s unauthenticated)
 
@@ -37,12 +39,12 @@ def cached_get(url: str, params_frozen: tuple[tuple[str, str], ...], timeout: in
                 url,
                 params=params,
                 timeout=timeout,
-                headers={"User-Agent": "RadiomicsCrew/0.1 (research use; contact via repo)"},
+                headers={"User-Agent": "RadiomicsCrew (research use)"},
             )
             response.raise_for_status()
             return response.text
         except requests.RequestException as exc:  # network, 4xx, 5xx
-            last_error = str(exc)
+            last_error = redact(str(exc))  # the URL carries the NCBI key and email
             time.sleep(1.5 * (attempt + 1))
     return f"TOOL_ERROR: request to {url} failed after 3 attempts: {last_error}"
 

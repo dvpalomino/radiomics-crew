@@ -30,7 +30,10 @@ def build_llm(key: str = "worker") -> LLM:
     the chair has to hold the goal across a long hierarchical run, which is exactly where
     a weaker model drifts.
     """
-    model = settings.manager_model if key == "manager" else settings.model
+    model = {
+        "manager": settings.manager_model,
+        "second": settings.second_model or settings.model,  # second reviewer of the meta pipeline
+    }.get(key, settings.model)
 
     # Some newer models (the reasoning-tier ones typically used for the manager) reject the
     # `temperature` parameter outright — the API returns "temperature is deprecated for this

@@ -1,0 +1,31 @@
+name: Risk of bias for association and prognostic factor studies
+source: >-
+  Adapted from QUIPS (Hayden et al., Ann Intern Med 2013;158:280-286), with radiomics-specific
+  questions marked R.
+adapted: true
+domains:
+  - id: D1
+    name: Participation and attrition
+    questions:
+      - {id: "1.1", critical: true, text: "Does the sample represent the population of interest on key characteristics?"}
+      - {id: "1.2", critical: false, text: "Is loss to follow-up low or shown not to relate to the factor or outcome?"}
+  - id: D2
+    name: Factor measurement
+    questions:
+      - {id: "2.1", critical: true, text: "Is the factor clearly defined and measured the same way for all participants?"}
+      - {id: "2.2", critical: true, text: "Were cut-points set in advance, or continuous values used, rather than picked from the data?"}
+      - {id: "2.3", critical: false, text: "R. Are extraction settings and segmentation reported well enough to repeat?"}
+  - id: D3
+    name: Outcome measurement
+    questions:
+      - {id: "3.1", critical: true, text: "Is the outcome defined and measured the same way for all participants?"}
+  - id: D4
+    name: Confounding
+    questions:
+      - {id: "4.1", critical: true, text: "Were important confounders measured and accounted for?"}
+      - {id: "4.2", critical: true, text: "R. Was the volume of the region of interest considered as a confounder?"}
+  - id: D5
+    name: Analysis and reporting
+    questions:
+      - {id: "5.1", critical: true, text: "Does the model suit the design, with enough events for the number of candidate features?"}
+      - {id: "5.2", critical: true, text: "Is there no sign of selective reporting of features or endpoints?"}

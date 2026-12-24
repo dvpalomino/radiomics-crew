@@ -1,0 +1,29 @@
+name: Risk of bias for diagnostic accuracy studies
+source: >-
+  Adapted from QUADAS-2 (Whiting et al., Ann Intern Med 2011;155:529-536), with radiomics-specific
+  questions marked R.
+adapted: true
+domains:
+  - id: D1
+    name: Patient selection
+    questions:
+      - {id: "1.1", critical: false, text: "Was a consecutive or random sample of patients enrolled?"}
+      - {id: "1.2", critical: true, text: "Was a case-control design avoided?"}
+      - {id: "1.3", critical: true, text: "Did the study avoid inappropriate exclusions?"}
+  - id: D2
+    name: Index test
+    questions:
+      - {id: "2.1", critical: true, text: "Were index test results obtained without knowledge of the reference standard?"}
+      - {id: "2.2", critical: true, text: "Was the threshold set in advance, or on data separate from the test set?"}
+      - {id: "2.3", critical: true, text: "R. Was accuracy measured on patients not used for feature selection or training?"}
+  - id: D3
+    name: Reference standard
+    questions:
+      - {id: "3.1", critical: true, text: "Is the reference standard likely to classify the condition correctly?"}
+      - {id: "3.2", critical: false, text: "Was it interpreted without knowledge of the index test?"}
+  - id: D4
+    name: Flow and timing
+    questions:
+      - {id: "4.1", critical: false, text: "Was the interval between index test and reference standard appropriate?"}
+      - {id: "4.2", critical: true, text: "Did all patients receive the same reference standard?"}
+      - {id: "4.3", critical: true, text: "Were all patients included in the analysis?"}

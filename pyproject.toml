@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "radiomics-crew"
-version = "0.1.0"
+version = "0.2.0"
 description = "Multi-agent systems for radiomics literature review and methodology consensus, built with crewAI"
 readme = "README.md"
 # Upper bound is not cosmetic: crewAI itself caps at <3.14, and without this line pip
@@ -24,6 +24,10 @@ dependencies = [
     "requests>=2.31",
     "pyyaml>=6.0",
     "python-dotenv>=1.0",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "pypdf>=4.0",
 ]
 
 [project.optional-dependencies]
@@ -45,3 +49,7 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/radiomics_crew/meta/*" = ["E501"]   # report sentences read better unbroken; the formatter wraps the code
+"tests/*" = ["E501"]

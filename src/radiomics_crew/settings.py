@@ -43,8 +43,16 @@ class Settings:
     max_output_tokens: int = field(default_factory=lambda: int(os.getenv("RC_MAX_OUTPUT_TOKENS", "8192")))
 
     # NCBI E-utilities is happier (and faster) with an identified caller.
-    ncbi_email: str | None = field(default_factory=lambda: os.getenv("NCBI_EMAIL"))
-    ncbi_api_key: str | None = field(default_factory=lambda: os.getenv("NCBI_API_KEY"))
+    ncbi_email: str | None = field(default_factory=lambda: os.getenv("NCBI_EMAIL") or None)
+    ncbi_api_key: str | None = field(default_factory=lambda: os.getenv("NCBI_API_KEY") or None)
+
+    # meta: a second model for the second reviewer makes the two readings less alike
+    second_model: str | None = field(default_factory=lambda: os.getenv("RC_SECOND_MODEL") or None)
+    openalex_api_key: str | None = field(default_factory=lambda: os.getenv("OPENALEX_API_KEY") or None)
+    s2_api_key: str | None = field(default_factory=lambda: os.getenv("S2_API_KEY") or None)
+    unpaywall_email: str | None = field(default_factory=lambda: os.getenv("UNPAYWALL_EMAIL") or None)
+    workers: int = field(default_factory=lambda: max(1, int(os.getenv("RC_WORKERS", "4"))))
+    max_fulltext_chars: int = field(default_factory=lambda: int(os.getenv("RC_MAX_FULLTEXT_CHARS", "120000")))
 
     config_dir: Path = field(default_factory=lambda: ROOT / "config")
     knowledge_dir: Path = field(default_factory=lambda: ROOT / "knowledge")

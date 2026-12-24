@@ -1,0 +1,22 @@
+name: Risk of bias for prevalence and meta-research studies
+source: >-
+  Adapted from the JBI checklist for prevalence studies (Munn et al., Int J Evid Based Healthc
+  2015;13:147-153).
+adapted: true
+domains:
+  - id: D1
+    name: Sampling
+    questions:
+      - {id: "1.1", critical: true, text: "Does the sampling frame fit the target population?"}
+      - {id: "1.2", critical: true, text: "Were units sampled in an appropriate way?"}
+      - {id: "1.3", critical: false, text: "Was the sample size adequate?"}
+  - id: D2
+    name: Measurement
+    questions:
+      - {id: "2.1", critical: true, text: "Was the condition identified with a valid method?"}
+      - {id: "2.2", critical: true, text: "Was it measured in the same reliable way for all units?"}
+  - id: D3
+    name: Analysis
+    questions:
+      - {id: "3.1", critical: false, text: "Was the statistical analysis appropriate, with a clear denominator?"}
+      - {id: "3.2", critical: false, text: "Was the response or coverage rate adequate, or handled appropriately?"}

@@ -1,0 +1,38 @@
+# Comparative review: same patients, two pipelines, difference in performance.
+title: ComBat harmonisation and the external performance of radiomic models
+question: Does ComBat harmonisation of radiomic features improve the discrimination of prediction models on data from other centres?
+review_type: comparison
+framework:
+  population: Patients imaged at more than one centre or scanner
+  index: Radiomic model built on ComBat-harmonised features
+  comparator: The same model built on features without harmonisation
+  outcome: Discrimination on test data
+include:
+  - {id: I1, text: "Primary study that builds a radiomic prediction or classification model on multicentre or multiscanner data"}
+  - {id: I2, text: Reports performance with and without ComBat or one of its variants on the same patients}
+exclude:
+  - {id: E1, text: Review or editorial}
+  - {id: E2, text: Reports only feature distributions and no model performance}
+search:
+  concepts:
+    - name: radiomics
+      terms: ["radiomic*", "texture analysis", "texture feature*"]
+    - name: harmonisation
+      terms: ["ComBat", "harmoni*", "batch effect*", "site effect*", "scanner effect*"]
+  year_from: 2017
+outcomes:
+  - id: auc_gain
+    name: Change in AUC with ComBat
+    definition: AUC with ComBat (value) and without it (value2) on the same test data. Prefer external test data.
+    measure: auc_difference
+    primary: true
+    null_value: 0
+    higher_is: better
+    decision_threshold: 0.02
+extraction_fields:
+  - {name: combat_variant, type: text, description: "Standard, modified, bootstrapped, with covariates..."}
+  - {name: harmonisation_fit, type: category, values: [training data only, all data including test, unclear], description: Data used to estimate the harmonisation}
+synthesis:
+  moderators:
+    - {field: harmonisation_fit, type: category, rationale: Fitting on test data leaks information}
+    - {field: modality, type: category, rationale: MRI has no calibrated intensity scale}

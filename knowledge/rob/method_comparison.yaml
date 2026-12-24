@@ -1,0 +1,28 @@
+name: Risk of bias for comparisons between methods or pipelines
+source: >-
+  Built for this project from the comparative parts of QUADAS-C (Yang et al., Ann Intern Med 2021)
+  and PROBAST+AI (Moons et al., BMJ 2025). It is not a validated instrument.
+adapted: true
+domains:
+  - id: D1
+    name: Data
+    questions:
+      - {id: "1.1", critical: true, text: "Were all methods applied to the same patients, or to randomly assigned groups?"}
+      - {id: "1.2", critical: false, text: "Is the dataset representative of the intended use?"}
+      - {id: "1.3", critical: true, text: "Was test data excluded from training, tuning and pretraining of every method?"}
+  - id: D2
+    name: Fairness of the comparison
+    questions:
+      - {id: "2.1", critical: true, text: "Did each method receive comparable inputs, tuning effort and training data?"}
+      - {id: "2.2", critical: false, text: "Is every method described well enough to repeat, with software versions?"}
+      - {id: "2.3", critical: false, text: "Was the comparator implemented as currently recommended, rather than as a weak baseline?"}
+  - id: D3
+    name: Outcome
+    questions:
+      - {id: "3.1", critical: true, text: "Was the outcome determined in the same way, and blind to the method?"}
+  - id: D4
+    name: Analysis
+    questions:
+      - {id: "4.1", critical: true, text: "Were methods compared on held-out or fully nested data?"}
+      - {id: "4.2", critical: false, text: "Does the analysis respect pairing and give the uncertainty of the difference?"}
+      - {id: "4.3", critical: true, text: "Are results reported for every configuration tried?"}

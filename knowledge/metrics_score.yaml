@@ -1,0 +1,40 @@
+# METRICS (METhodological RadiomICs Score). Items, weights and conditions from Table 1 of
+# Kocak et al., Insights Imaging 2024;15:8, doi:10.1186/s13244-023-01572-w, CC BY 4.0.
+# Item wording is abridged. `only_if` names the condition that makes an item applicable.
+conditions:
+  segmentation: The study labels a region or volume of interest
+  automated_segmentation: The study uses fully automated segmentation
+  handcrafted: The study extracts hand-crafted features
+  tabular: Tabular data are used for modelling
+  end_to_end: The study uses end-to-end deep learning
+items:
+  - {id: 1, weight: 0.0368, text: Adherence to radiomics or machine learning checklists or guidelines}
+  - {id: 2, weight: 0.0735, text: Eligibility criteria that describe a representative study population}
+  - {id: 3, weight: 0.0919, text: High-quality reference standard with a clear definition}
+  - {id: 4, weight: 0.0438, text: Multi-centre}
+  - {id: 5, weight: 0.0292, text: Clinical translatability of the imaging data source}
+  - {id: 6, weight: 0.0438, text: Imaging protocol with acquisition parameters}
+  - {id: 7, weight: 0.0292, text: Interval between imaging and reference standard}
+  - {id: 8, weight: 0.0337, only_if: segmentation, text: Transparent description of segmentation methodology}
+  - {id: 9, weight: 0.0225, only_if: automated_segmentation, text: Formal evaluation of fully automated segmentation}
+  - {id: 10, weight: 0.0112, only_if: segmentation, text: Test set segmentation masks produced by a single reader or automated tool}
+  - {id: 11, weight: 0.0622, text: Appropriate image preprocessing with transparent description}
+  - {id: 12, weight: 0.0311, only_if: handcrafted, text: Use of standardised feature extraction software}
+  - {id: 13, weight: 0.0415, text: "Transparent reporting of feature extraction parameters, or statement of default configuration"}
+  - {id: 14, weight: 0.0200, only_if: tabular, text: Removal of non-robust features}
+  - {id: 15, weight: 0.0200, only_if: tabular, text: Removal of redundant features}
+  - {id: 16, weight: 0.0300, only_if: tabular, text: Dimensionality appropriate to data size}
+  - {id: 17, weight: 0.0200, only_if: end_to_end, text: Robustness assessment of end-to-end deep learning pipelines}
+  - {id: 18, weight: 0.0599, text: Proper data partitioning}
+  - {id: 19, weight: 0.0300, text: Handling of confounding factors}
+  - {id: 20, weight: 0.0352, text: Appropriate performance evaluation metrics for the task}
+  - {id: 21, weight: 0.0234, text: Consideration of uncertainty}
+  - {id: 22, weight: 0.0176, text: Calibration assessment}
+  - {id: 23, weight: 0.0117, text: Use of uni-parametric imaging or proof of its inferiority}
+  - {id: 24, weight: 0.0293, text: Comparison with a non-radiomic approach or proof of added clinical value}
+  - {id: 25, weight: 0.0176, text: Comparison with simple or classical statistical models}
+  - {id: 26, weight: 0.0375, text: Internal testing}
+  - {id: 27, weight: 0.0749, text: External testing}
+  - {id: 28, weight: 0.0075, text: Data availability}
+  - {id: 29, weight: 0.0075, text: Code availability}
+  - {id: 30, weight: 0.0075, text: Model availability}

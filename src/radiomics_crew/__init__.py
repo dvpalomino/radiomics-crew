@@ -1,8 +1,9 @@
 """RadiomicsCrew — multi-agent systems for radiomics & medical imaging methodology.
 
-Two crews:
+Three systems:
   * ``review``: evidence-focused literature review over PubMed / Europe PMC.
   * ``panel`` : simulated expert panel that produces a Methods Decision Record.
+  * ``meta``  : systematic review and meta-analysis, from protocol to PRISMA report.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

@@ -1,0 +1,37 @@
+name: Risk of bias for prediction models
+source: >-
+  Adapted from the model evaluation part of PROBAST+AI (Moons et al., BMJ 2025), with
+  radiomics-specific questions marked R.
+adapted: true
+domains:
+  - id: D1
+    name: Participants and data sources
+    questions:
+      - {id: "1.1", critical: true, text: "Were appropriate data sources used?"}
+      - {id: "1.2", critical: false, text: "Was an appropriate study design used?"}
+      - {id: "1.3", critical: true, text: "Did inclusions and exclusions result in a representative dataset?"}
+  - id: D2
+    name: Predictors
+    questions:
+      - {id: "2.1", critical: true, text: "Were predictors defined and assessed in a similar way for all participants?"}
+      - {id: "2.2", critical: false, text: "Was preprocessing of predictors similar for all participants?"}
+      - {id: "2.3", critical: true, text: "Were predictors, including segmentations, assessed without knowledge of outcome data?"}
+      - {id: "2.4", critical: false, text: "Are all predictors available at the time the model would be used?"}
+      - {id: "2.5", critical: false, text: "R. Were differences between scanners or centres examined or corrected?"}
+  - id: D3
+    name: Outcome
+    questions:
+      - {id: "3.1", critical: true, text: "Were outcomes defined and assessed appropriately?"}
+      - {id: "3.2", critical: false, text: "Were outcomes defined and assessed in a similar way for all participants?"}
+      - {id: "3.3", critical: true, text: "Were outcomes assessed without knowledge of predictor data?"}
+      - {id: "3.4", critical: false, text: "Was the interval between imaging and outcome appropriate?"}
+  - id: D4
+    name: Analysis
+    questions:
+      - {id: "4.1", critical: true, text: "Was evaluation based only on apparent performance avoided?"}
+      - {id: "4.2", critical: true, text: "Is there evidence that the sample size was reasonable?"}
+      - {id: "4.3", critical: false, text: "Were missing or censored data handled appropriately?"}
+      - {id: "4.4", critical: false, text: "If class imbalance was corrected, was evaluation done on uncorrected data?"}
+      - {id: "4.5", critical: true, text: "If data were split, was leakage between training and test sets avoided?"}
+      - {id: "4.6", critical: true, text: "If resampling was used, were all modelling steps, including feature selection, repeated inside it?"}
+      - {id: "4.7", critical: false, text: "Were calibration and discrimination, with uncertainty, both evaluated?"}
