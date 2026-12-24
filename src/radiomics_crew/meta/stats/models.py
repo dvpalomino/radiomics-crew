@@ -196,6 +196,7 @@ def fit(
     names: list[str] | None = None,
     *,
     rho: float = 0.6,
+    smooth: bool = True,
     level: float = 0.95,
     ci_method: str = "hksj",
     test_terms: list[int] | None = None,
@@ -204,6 +205,10 @@ def fit(
 
     ``study`` identifies the independent unit. ``rho`` is the assumed correlation between sampling
     errors of effects from the same study. ``test_terms`` lists the columns of ``x`` tested jointly.
+
+    ``smooth`` replaces the sampling variances inside each study by their average. Correlated effects
+    with unequal variances can otherwise get negative weights, so that a higher result in one study
+    lowers the pooled value. The robust variance protects the inference from this approximation.
     """
     y, v = np.asarray(yi, float), np.asarray(vi, float)
     n = len(y)
@@ -223,6 +228,10 @@ def fit(
     if k <= p:
         raise ValueError(f"{k} studies cannot support a model with {p} coefficients")
     multilevel = n > k
+    if smooth and multilevel:
+        v = v.copy()
+        for idx in blocks:
+            v[idx] = v[idx].mean()
     s_blocks = [_sampling_cov(v, idx, rho) for idx in blocks]
     scale = max(float(np.var(y)), float(np.median(v)), 1e-12)
     tau2, omega2 = _estimate_variances(y, x, blocks, s_blocks, multilevel, scale)

@@ -514,6 +514,7 @@ for (o in unique(d$outcome)) {{
     print(m)
   }} else {{
     x <- x[order(x$study), ]
+    x$vi <- ave(x$vi, x$study)  # average variance per study, which avoids negative weights
     V <- vcalc(vi, cluster = study, obs = effect, data = x, rho = {rho})
     m <- rma.mv(yi, V, random = ~ 1 | study / effect, data = x)
     print(m)

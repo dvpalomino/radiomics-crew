@@ -46,10 +46,18 @@ def test_meta_regression_matches_metafor():
 @pytest.mark.parametrize("case", ["che", "che2"])
 def test_multilevel_model_matches_metafor(case):
     r = REF[case]
-    f = fit(r["yi"], r["vi"], r["study"], rho=0.6)
+    f = fit(r["yi"], r["vi"], r["study"], rho=0.6, smooth=False)
     close([f.tau2, f.omega2], r["sigma2"], 1e-3)
     close(f.beta[0], r["beta"])
     close(f.q, r["QE"])
+
+
+def test_no_effect_gets_a_negative_weight():
+    # Three correlated effects with very unequal variances, as extreme proportions have on the logit scale
+    y, v, study = [1.1, 2.7, 2.7, 0.4], [0.57, 1.8, 1.8, 0.44], ["a", "a", "a", "b"]
+    y, v, study = y + [2.2, 2.9], v + [1.2, 2.1], study + ["c", "c"]
+    assert min(fit(y, v, study, smooth=False).weights) < 0
+    assert min(fit(y, v, study).weights) > 0
 
 
 def test_wald_interval_when_no_heterogeneity():

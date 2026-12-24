@@ -54,7 +54,7 @@ Los textos que no estén en abierto aparecen en `fulltext/missing.csv`. Guarda e
 ## Estadística
 
 - Un efecto por estudio: efectos aleatorios por REML con intervalo de Hartung-Knapp-Sidik-Jonkman. Con dos estudios, o si tau² es 0, intervalo de Wald, como recomienda Cochrane.
-- Varios efectos por estudio: modelo de efectos correlacionados y jerárquicos con varianza robusta CR2 y grados de libertad de Satterthwaite (Pustejovsky y Tipton, 2022).
+- Varios efectos por estudio: modelo de efectos correlacionados y jerárquicos con varianza robusta CR2 y grados de libertad de Satterthwaite (Pustejovsky y Tipton, 2022). Dentro de cada estudio se usa la varianza media, porque con varianzas desiguales un efecto podría recibir peso negativo.
 - Sensibilidad y especificidad: modelo bivariante de Reitsma. Se usa una tabla por estudio, con preferencia por la validación externa.
 - Intervalo de predicción, tau² con intervalo Q-profile, I², subgrupos y metarregresión con ajuste de Holm.
 - Sensibilidad: sin estudios de alto riesgo, sin preprints, tratando como uno los estudios que comparten un dataset público, y variando los supuestos de correlación.

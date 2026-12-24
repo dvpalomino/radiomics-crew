@@ -96,7 +96,7 @@ def forest(o: dict, folder: Path) -> str:
         for limit, edge, mark in ((lo[i], left - pad, "<"), (hi[i], right + pad, ">")):
             if (mark == "<" and limit < edge) or (mark == ">" and limit > edge):
                 ax.plot(edge, y, marker=mark, color=INK, ms=4, clip_on=False)
-        size = 3.5 + 6 * math.sqrt((r.get("weight") or 1) / biggest)
+        size = 3.5 + 6 * math.sqrt(max(r.get("weight") or 0, 0) / biggest)
         ax.plot(r["yi"], y, "s", color=BLUE, ms=size, mec="white", mew=0.6)
         ax.text(-1.36, y, _short(f"{r['label']} [{r['study_id']}]", 32), transform=trans, va="center")
         ax.text(
