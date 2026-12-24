@@ -98,7 +98,7 @@ def forest(o: dict, folder: Path) -> str:
                 ax.plot(edge, y, marker=mark, color=INK, ms=4, clip_on=False)
         size = 3.5 + 6 * math.sqrt(max(r.get("weight") or 0, 0) / biggest)
         ax.plot(r["yi"], y, "s", color=BLUE, ms=size, mec="white", mew=0.6)
-        ax.text(-1.36, y, _short(f"{r['label']} [{r['study_id']}]", 32), transform=trans, va="center")
+        ax.text(-1.36, y, _short(f"{r['label']} [{r['study_id']}]", 27), transform=trans, va="center")
         ax.text(
             -0.72,
             y,
